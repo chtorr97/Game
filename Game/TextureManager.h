@@ -1,23 +1,18 @@
-#ifndef TEXTURE_MANAGER_H
-#define TEXTURE_MANAGER_H
+#pragma once
 
-#include <SFML\Graphics.hpp>
-
-using namespace std;
-using namespace sf;
+#include <SFML/Graphics.hpp>
+#include <map>
+#include <string>
 
 class TextureManager
 {
 public:
 	TextureManager();
 
-	void add(string key, string filePath);
-	Texture* get(string key);
-	void erase(string key);
+	void add(const std::string& key, const std::string& filePath);
+	sf::Texture* get(const std::string& key);
+	void erase(const std::string& key);
 
 private:
-
-	map<string, Texture> texMap;
+	std::map<std::string, sf::Texture> texMap;
 };
-
-#endif

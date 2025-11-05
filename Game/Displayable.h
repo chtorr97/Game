@@ -1,23 +1,20 @@
-#ifndef DISPLAYABLE_H
-#define DISPLAYABLE_H
+#pragma once
 
 #include "Entity.h"
+#include <SFML/Graphics.hpp>
 
-class Displayable :
-	public Entity
+class Displayable : public Entity
 {
 public:
 	Displayable();
 	~Displayable();
 
 	void update();
-	void draw(RenderWindow& win);
+	void draw(sf::RenderWindow& win);
 
 protected:
-	RectangleShape rect;
-	Texture* tex;
-	Sprite sprite;
+	sf::RectangleShape rect;
+	sf::Texture* tex;
+	sf::Sprite sprite;
 
 };
-
-#endif

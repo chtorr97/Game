@@ -1,8 +1,9 @@
-#include"Game.h"
+#include "Game.h"
 
-int main(void)
+int main()
 {
 	Game game;
 	if (game.init())
 		game.run();
+	return 0;
 }

@@ -1,5 +1,4 @@
-#ifndef COUNTER_H
-#define COUNTER_H
+#pragma once
 
 //Perc = %
 
@@ -14,22 +13,20 @@ public:
 	void addPerc(float amount);
 	void set(float amount);
 	float get() const;
-	float getPerc();
+	float getPerc() const;
 	void setPerc(float amount);
 	void setTot(float _tot);
-	float getTot();
+	float getTot() const;
 	void loop();
 	void setFull();
 	void setEmpty();
-	bool isFull();
-	bool isEmpty();
+	bool isFull() const;
+	bool isEmpty() const;
 
-	inline Counter& operator++() { part++; return *this; }
-	inline Counter& operator--() { part--; return *this; }
+	Counter& operator++() { part++; return *this; }
+	Counter& operator--() { part--; return *this; }
 
 private:
 	float part;
 	float tot;
 };
-
-#endif

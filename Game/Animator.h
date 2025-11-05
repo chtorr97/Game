@@ -1,41 +1,35 @@
-#ifndef ANIMATOR_H
-#define ANIMATOR_H
+#pragma once
 
-#include <SFML\Graphics.hpp>
+#include <SFML/Graphics.hpp>
 #include <iostream>
 #include "utility.h"
-
-using namespace std;
-using namespace sf;
 
 class Animator
 {
 public:
 	Animator();
-	Animator(int _changeRate, Vector2f _origin, Vector2f _size, Texture* _tex, Vector2i _disposition);
+	Animator(int _changeRate, sf::Vector2f _origin, sf::Vector2f _size, sf::Texture* _tex, sf::Vector2i _disposition);
 	Animator(const Animator& other);
 	~Animator();
 
 	void next();
-	const IntRect get(Time elapsed);
-	const IntRect get(int frame);
+	const sf::IntRect get(sf::Time elapsed);
+	const sf::IntRect get(int frame);
 
 	void randomAnimation();
 	void invert();
 
-	Texture* getTexture() { return tex; }
-	Vector2f getSize() { return size; }
+	sf::Texture* getTexture() const { return tex; }
+	sf::Vector2f getSize() const { return size; }
 
 	Animator& operator=(Animator arg);
 
 private:
-	Vector2f origin; //starting point
+	sf::Vector2f origin; //starting point
 	int counter; //current pic
 	Counter changer;
-	Vector2i disposition; //frame disposition
-	Vector2f size;
-	Texture* tex;
+	sf::Vector2i disposition; //frame disposition
+	sf::Vector2f size;
+	sf::Texture* tex;
 	bool inversion; //make the animation run backward
 };
-
-#endif

@@ -1,40 +1,35 @@
-#ifndef POINTER_H
-#define POINTER_H
+#pragma once
 
-#include <SFML\Graphics.hpp>
+#include <SFML/Graphics.hpp>
 #include "Entity.h"
-
-using namespace sf;
 
 class Pointer
 {
 public:
 	Pointer();
-	Pointer(RenderWindow* _window, View* _view, Entity* _focus);
+	Pointer(sf::RenderWindow* _window, sf::View* _view, Entity* _focus);
 
-	void init(RenderWindow* _window, View* _view, Entity* _focus);
+	void init(sf::RenderWindow* _window, sf::View* _view, Entity* _focus);
 
 	void update();
 
-	const inline RectangleShape getCursor() { return cursor; }
-	inline void setLimit(Vector2f limit) { lvlSize = limit; }
-	inline void setColor(Color c) { color = c; }
+	sf::RectangleShape getCursor() const { return cursor; }
+	void setLimit(sf::Vector2f limit) { lvlSize = limit; }
+	void setColor(sf::Color c) { color = c; }
 
 private:
-	RectangleShape cursor;
-	View* view;
-	RenderWindow* window;
+	sf::RectangleShape cursor;
+	sf::View* view;
+	sf::RenderWindow* window;
 	Entity* focus;
 
-	Vector2f pos,
-		ppos,
-		pview, //previous view position
-		lvlSize;
+	sf::Vector2f pos;
+	sf::Vector2f ppos;
+	sf::Vector2f pview; //previous view position
+	sf::Vector2f lvlSize;
 
-	const Vector2f SIZE = Vector2f(10, 10);
-	Color color = Color::Red;
+	static constexpr sf::Vector2f SIZE{10.0f, 10.0f};
+	sf::Color color = sf::Color::Red;
 
 	void checkEdges();
 };
-
-#endif

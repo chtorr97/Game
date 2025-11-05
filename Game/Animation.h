@@ -1,23 +1,20 @@
-#ifndef ANIMATION_H
-#define ANIMATION_H
+#pragma once
 
 #include "Displayable.h"
+#include <SFML/Graphics.hpp>
 
-class Animation :
-	public Displayable
+class Animation : public Displayable
 {
 public:
 	Animation();
 	~Animation();
 
-	void init(Vector2f _position, Animator _animator);
-	void update(Time& elapsed);
+	void init(sf::Vector2f _position, Animator _animator);
+	void update(sf::Time& elapsed);
 	void update(int frame);
 
-	inline void randomAnimation() { animator.randomAnimation(); }
+	void randomAnimation() { animator.randomAnimation(); }
 
 private:
 	Animator animator;
 };
-
-#endif

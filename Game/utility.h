@@ -1,31 +1,28 @@
-#ifndef UTILITY_H
-#define UTILITY_H
+#pragma once
 
-#include<SFML\Graphics.hpp>
+#include <SFML/Graphics.hpp>
+#include <cmath>
 #include "Counter.h"
-
-using namespace sf;
 
 namespace ut
 {
-	float mag(const Vector2f& v);
-	float magP2(const Vector2f& v);
+	float mag(const sf::Vector2f& v);
+	float magP2(const sf::Vector2f& v);
 	//0 -> 360
-	float angle(Vector2f& v); // degree
-	void limit(Vector2f& v, const float max);
-	float angleBetween(const Vector2f& v1, const Vector2f& v2);
-	void normalize(Vector2f& v);
-	float dist(Vector2f v1, Vector2f v2);
-	float distP2(Vector2f v1, Vector2f v2);
-	Vector2f toVector(float mag, float angle);
+	float angle(sf::Vector2f& v); // degree
+	void limit(sf::Vector2f& v, float max);
+	float angleBetween(const sf::Vector2f& v1, const sf::Vector2f& v2);
+	void normalize(sf::Vector2f& v);
+	float dist(const sf::Vector2f& v1, const sf::Vector2f& v2);
+	float distP2(const sf::Vector2f& v1, const sf::Vector2f& v2);
+	sf::Vector2f toVector(float mag, float angle);
 	float map(float value, float startMin, float startMax, float endMin, float endMax);
 
-	const float TO_DEGREE = 180 / 3.14159265358979f;
-	const float TO_RADIAN = 3.14159265358979f / 180;
-	const Vector2f ZERO_VECTORf = Vector2f(0, 0);
-	const Vector2i ZERO_VECTORi = Vector2i(0, 0);
-	const Vector2f UNIT_VECTORf = Vector2f(1, 1);
-	const Vector2i UNIT_VECTORi = Vector2i(1, 1);
+	inline constexpr float PI = 3.14159265358979f;
+	inline constexpr float TO_DEGREE = 180.0f / PI;
+	inline constexpr float TO_RADIAN = PI / 180.0f;
+	inline constexpr sf::Vector2f ZERO_VECTORf{0.0f, 0.0f};
+	inline constexpr sf::Vector2i ZERO_VECTORi{0, 0};
+	inline constexpr sf::Vector2f UNIT_VECTORf{1.0f, 1.0f};
+	inline constexpr sf::Vector2i UNIT_VECTORi{1, 1};
 }
-
-#endif

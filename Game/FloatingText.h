@@ -1,39 +1,33 @@
-#ifndef FLOATING_TEXT_H
-#define FLOATING_TEXT_H
+#pragma once
 
-#include <SFML\Graphics.hpp>
+#include <SFML/Graphics.hpp>
+#include <string>
 #include "Counter.h"
 #include "utility.h"
 
-using namespace std;
-using namespace sf;
-
-class FloatingText
-	: public Drawable, public Transformable
+class FloatingText : public sf::Drawable, public sf::Transformable
 {
 public:
 	FloatingText();
-	FloatingText(string s, float duration, float velocity);
+	FloatingText(std::string s, float duration, float velocity);
 
-	void init(string s, float duration, float velocity);
-	void init(string s, Vector2f position);
+	void init(std::string s, float duration, float velocity);
+	void init(std::string s, sf::Vector2f position);
 
-	void update(Time& elapsed);
+	void update(sf::Time& elapsed);
 
-	inline void setString(string s) { text.setString(s); }
-	inline void setSize(int s) { text.setCharacterSize(s); }
-	inline void setFont(Font& f) { text.setFont(f); }
-	inline void setColor(Color c) { text.setColor(c); }
-	inline void setDuration(float millis) { counter.setTot(millis); }
-	inline void setSpeed(float velocity) { speed = velocity; }
-	inline bool isDestroyed() { return counter.isFull(); }
+	void setString(std::string s) { text.setString(s); }
+	void setSize(unsigned int s) { text.setCharacterSize(s); }
+	void setFont(const sf::Font& f) { text.setFont(f); }
+	void setColor(sf::Color c) { text.setFillColor(c); }
+	void setDuration(float millis) { counter.setTot(millis); }
+	void setSpeed(float velocity) { speed = velocity; }
+	bool isDestroyed() const { return counter.isFull(); }
 
 private:
-	Text text;
+	sf::Text text;
 	Counter counter;
 	float speed;
 
-	void draw(RenderTarget& target, RenderStates states) const;
+	void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
 };
-
-#endif

@@ -1,5 +1,4 @@
-#ifndef WEAPON_H
-#define WEAPON_H
+#pragma once
 
 class Weapon
 {
@@ -12,5 +11,3 @@ private:
 	int coolDown;
 	float speed;
 };
-
-#endif

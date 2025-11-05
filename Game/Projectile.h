@@ -1,27 +1,23 @@
-#ifndef PROJECTILE_H
-
-#define PROJECTILE_H
+#pragma once
 
 #include "Displayable.h"
-class Projectile :
-	public Displayable
+#include <SFML/Graphics.hpp>
+
+class Projectile : public Displayable
 {
 public:
 	Projectile();
 	~Projectile();
 
-	void init(Vector2f _position, float _dir, float _velocity, int _life, Texture* _tex);
-	void init(Vector2f _position, float _dir, float _velocity, int _life);
+	void init(sf::Vector2f _position, float _dir, float _velocity, int _life, sf::Texture* _tex);
+	void init(sf::Vector2f _position, float _dir, float _velocity, int _life);
 
-	void update(Time& elapsed);
+	void update(sf::Time& elapsed);
 	void destroy();
-	bool isDestroyed();
-
+	bool isDestroyed() const;
 
 private:
 	float dir;
 	float velocity;
 	Counter life;
 };
-
-#endif

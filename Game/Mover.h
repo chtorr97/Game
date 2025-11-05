@@ -1,12 +1,12 @@
-#ifndef MOVER_H
-#define MOVER_H
+#pragma once
 
 #include "Animation.h"
+#include <SFML/Graphics.hpp>
+#include <vector>
 
-static const float SEEK_MOVER = 0.3;
+inline constexpr float SEEK_MOVER = 0.3f;
 
-class Mover :
-	public Animation
+class Mover : public Animation
 {
 public:
 	Mover();
@@ -14,48 +14,46 @@ public:
 
 	~Mover();
 
-	void init(Vector2f _position, Animator _animator);
+	void init(sf::Vector2f _position, Animator _animator);
 
-	void update(Time& elapsed);
-	void addForce(Vector2f force);
+	void update(sf::Time& elapsed);
+	void addForce(sf::Vector2f force);
 	void addForce(float x, float y);
-	void look(Vector2f target, Time elapsed = milliseconds(1));
-	void look(float angle, Time elapsed = milliseconds(1));
+	void look(sf::Vector2f target, sf::Time elapsed = sf::milliseconds(1));
+	void look(float angle, sf::Time elapsed = sf::milliseconds(1));
 	void moveFwd();
-	void seek(Vector2f target);
-	void seek(Mover target);
-	void steerSeek(Vector2f target);
-	void steerSeek(Mover target);
+	void seek(sf::Vector2f target);
+	void seek(const Mover& target);
+	void steerSeek(sf::Vector2f target);
+	void steerSeek(const Mover& target);
 	void wander();
-	void arrive(Vector2f target, float range = 100);
-	void arrive(Mover target, float range = 100);
-	void steerArrive(Vector2f target, float range = 100);
-	void steerArrive(Mover target, float range = 100);
-	void evade(Vector2f target);
-	void evade(Mover target);
-	void steerEvade(Vector2f target);
-	void steerEvade(Mover target);
-	void separate(vector<Mover>* group, float separation = 150);
-	void cohesion(vector<Mover>* group, float force);
-	void align(vector<Mover>* group, float radius = 500, Time elapsed = milliseconds(1));
+	void arrive(sf::Vector2f target, float range = 100.0f);
+	void arrive(const Mover& target, float range = 100.0f);
+	void steerArrive(sf::Vector2f target, float range = 100.0f);
+	void steerArrive(const Mover& target, float range = 100.0f);
+	void evade(sf::Vector2f target);
+	void evade(const Mover& target);
+	void steerEvade(sf::Vector2f target);
+	void steerEvade(const Mover& target);
+	void separate(std::vector<Mover>* group, float separation = 150.0f);
+	void cohesion(std::vector<Mover>* group, float force);
+	void align(std::vector<Mover>* group, float radius = 500.0f, sf::Time elapsed = sf::milliseconds(1));
 	void speedMod(float amount);
 
-	const inline Vector2f getVelocity() { return velocity; }
-	const inline Vector2f getAcceleration() { return acceleration; }
-	const inline float getMaxSpeed() { return maxSpeed; }
-	inline void setMaxSpeed(float _maxSpeed) { maxSpeed = _maxSpeed; }
-	const inline float getAngularVelocity() { return aVelocity; }
-	inline void setAngularVelocity(float angularVelocity) { aVelocity = angularVelocity; }
-	const inline float getSpeedModifier() { return speedModifier; }
-	inline void setSpeedModifier(float speedMod) { speedModifier = speedMod; }
+	sf::Vector2f getVelocity() const { return velocity; }
+	sf::Vector2f getAcceleration() const { return acceleration; }
+	float getMaxSpeed() const { return maxSpeed; }
+	void setMaxSpeed(float _maxSpeed) { maxSpeed = _maxSpeed; }
+	float getAngularVelocity() const { return aVelocity; }
+	void setAngularVelocity(float angularVelocity) { aVelocity = angularVelocity; }
+	float getSpeedModifier() const { return speedModifier; }
+	void setSpeedModifier(float speedMod) { speedModifier = speedMod; }
 
 private:
-	Vector2f velocity;
-	Vector2f acceleration;
+	sf::Vector2f velocity;
+	sf::Vector2f acceleration;
 	float maxSpeed;
 	float maxForce;
-	float aVelocity = 1.5;
-	float speedModifier = 1;
+	float aVelocity = 1.5f;
+	float speedModifier = 1.0f;
 };
-
-#endif

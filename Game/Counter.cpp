@@ -2,13 +2,13 @@
 
 Counter::Counter()
 {
-	part = 0;
-	tot = 100;
+	part = 0.0f;
+	tot = 100.0f;
 }
 
 Counter::Counter(float _tot)
 {
-	part = 0;
+	part = 0.0f;
 	tot = _tot;
 }
 
@@ -38,14 +38,14 @@ float Counter::get() const
 	return part;
 }
 
-float Counter::getPerc()
+float Counter::getPerc() const
 {
-	return part * 100 / tot;
+	return part * 100.0f / tot;
 }
 
 void Counter::setPerc(float amount)
 {
-	part = tot * part / 100;
+	part = tot * amount / 100.0f;
 }
 
 void Counter::setTot(float _tot)
@@ -53,7 +53,7 @@ void Counter::setTot(float _tot)
 	tot = _tot;
 }
 
-float Counter::getTot()
+float Counter::getTot() const
 {
 	return tot;
 }
@@ -71,15 +71,15 @@ void Counter::setFull()
 
 void Counter::setEmpty()
 {
-	part = 0;
+	part = 0.0f;
 }
 
-bool Counter::isFull()
+bool Counter::isFull() const
 {
 	return part >= tot;
 }
 
-bool Counter::isEmpty()
+bool Counter::isEmpty() const
 {
-	return part <= 0;
+	return part <= 0.0f;
 }

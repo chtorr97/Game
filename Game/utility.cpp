@@ -2,23 +2,23 @@
 
 namespace ut
 {
-	float mag(const Vector2f& v)
+	float mag(const sf::Vector2f& v)
 	{
-		return sqrt(pow(v.x, 2) + pow(v.y, 2));
+		return std::sqrt(std::pow(v.x, 2.0f) + std::pow(v.y, 2.0f));
 	}
 
-	float magP2(const Vector2f& v)
+	float magP2(const sf::Vector2f& v)
 	{
-		return pow(v.x, 2) + pow(v.y, 2);
+		return std::pow(v.x, 2.0f) + std::pow(v.y, 2.0f);
 	}
 
-	float angle(Vector2f& v)
+	float angle(sf::Vector2f& v)
 	{
-		float angle = atan2(v.y, v.x) * TO_DEGREE;
-		return angle >= 0 ? angle : angle + 360;
+		float angle = std::atan2(v.y, v.x) * TO_DEGREE;
+		return angle >= 0.0f ? angle : angle + 360.0f;
 	}
 
-	void limit(Vector2f& v, const float max)
+	void limit(sf::Vector2f& v, float max)
 	{
 		if (mag(v) > max)
 		{
@@ -27,29 +27,29 @@ namespace ut
 		}
 	}
 
-	float angleBetween(const Vector2f& v1, const Vector2f& v2)
+	float angleBetween(const sf::Vector2f& v1, const sf::Vector2f& v2)
 	{
-		return acos((v1.x * v2.x + v1.y * v2.y) / (mag(v1) * mag(v2))) * TO_DEGREE;
+		return std::acos((v1.x * v2.x + v1.y * v2.y) / (mag(v1) * mag(v2))) * TO_DEGREE;
 	}
 
-	void normalize(Vector2f& v)
+	void normalize(sf::Vector2f& v)
 	{
 		v /= mag(v);
 	}
 
-	float dist(Vector2f v1, Vector2f v2)
+	float dist(const sf::Vector2f& v1, const sf::Vector2f& v2)
 	{
 		return mag(v1 - v2);
 	}
 
-	float distP2(Vector2f v1, Vector2f v2)
+	float distP2(const sf::Vector2f& v1, const sf::Vector2f& v2)
 	{
 		return magP2(v1 - v2);
 	}
 
-	Vector2f toVector(float mag, float angle)
+	sf::Vector2f toVector(float mag, float angle)
 	{
-		return Vector2f(mag * cos(angle * TO_RADIAN), mag * sin(angle * TO_RADIAN));
+		return sf::Vector2f(mag * std::cos(angle * TO_RADIAN), mag * std::sin(angle * TO_RADIAN));
 	}
 
 	float map(float value, float startMin, float startMax, float endMin, float endMax)
